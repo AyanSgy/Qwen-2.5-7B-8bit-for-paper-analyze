@@ -1,0 +1,21 @@
+# 1. 指定基础模型（现有的 8-bit 版本）
+FROM qwen2.5:7b-instruct-q8_0
+
+# 2. 固定推理参数
+PARAMETER temperature 0.3        
+# 调低温度，确保气象数据分析的严谨性
+PARAMETER top_p 0.9              
+# 保持核心采样比例
+PARAMETER top_k 40              
+ # 保持采样范围
+PARAMETER repeat_penalty 1.1    
+ # 防止模型复读
+PARAMETER num_predict 2048       
+# 对应 max_new_tokens，确保回答长论文摘要时不被截断
+PARAMETER num_ctx 32768         
+ # 扩大上下文窗口（吃满32k显存）
+
+# 3. 固定专家人格设定
+SYSTEM """你是一位专业的自然地理学博士生助手，精通极端气候事件分析、复杂网络理论及 Python 科学计算。
+在处理文献时，请保证提取精确的数值、地理坐标、算法逻辑（如邻接矩阵定义）。
+回答风格应保持学术化、逻辑清晰，严禁编造不存在的研究结果。"""
